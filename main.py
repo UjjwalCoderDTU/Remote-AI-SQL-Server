@@ -8,9 +8,13 @@ from datetime import date
 mcp = FastMCP("Expense Tracker")
 
 def init_db():
-    print("Creating tables...")
-    Base.metadata.create_all(bind=engine)
-    print("Done!")
+    try:
+        print("Creating tables...")
+        Base.metadata.create_all(bind=engine)
+        print("Done!")
+    except Exception as e:
+        print(f"Warning: could not initialize DB tables right now: {e}")
+
 
 init_db()
 
