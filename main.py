@@ -12,6 +12,7 @@ def init_db():
     Base.metadata.create_all(bind=engine)
     print("Done!")
 
+init_db()
 
 @mcp.tool()
 def add_expense(expense_date: str,amount: float,category: str,note: str = ""):
@@ -94,5 +95,4 @@ def delete_expense(expense_id: int):
 
 
 if __name__ == "__main__":
-    init_db()
     mcp.run(transport="http" , host = "0.0.0.0" , port = 8000)
